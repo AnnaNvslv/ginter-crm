@@ -120,6 +120,30 @@ const DESC_TEXT = {
     en: 'A polarized clip-on is included: in one move the frame becomes sunglasses, so you don\'t need a second pair.',
     ru: 'В комплекте поляризационная накладка-клипон: одним движением оправа превращается в солнцезащитные очки, и вторая пара не нужна.',
   },
+  rubber: {
+    sr: 'Okvir je od gumirane plastike: prijatan je na dodir i ne klizi.',
+    hu: 'A keret gumírozott műanyagból készült: kellemes tapintású és nem csúszik.',
+    en: 'The frame is made of rubberized plastic: soft to the touch and non-slip.',
+    ru: 'Оправа из прорезиненного пластика: приятная на ощупь и не скользит.',
+  },
+  antivandal: {
+    sr: 'Antivandal okvir je savitljiv i izdržljiv, podnosi savijanje i padove. Preporučuje se deci, tinejdžerima i za bavljenje sportom.',
+    hu: 'Az antivandál keret rugalmas és strapabíró, kibírja a hajlítást és az eséseket. Gyerekeknek, tinédzsereknek és sportoláshoz ajánlott.',
+    en: 'The anti-vandal frame is flexible and durable, withstanding bending and drops. Recommended for children, teenagers and sports.',
+    ru: 'Антивандальная оправа гибкая и прочная, выдерживает изгибы и падения. Рекомендуется детям, подросткам и для занятий спортом.',
+  },
+  strap: {
+    sr: 'U kompletu je podesiva elastična traka: čvrsto drži naočare na glavi, pa ne spadaju tokom igre i trčanja.',
+    hu: 'A csomagban állítható gumiszalag található: szorosan a fejen tartja a szemüveget, így játék és futás közben sem esik le.',
+    en: 'An adjustable elastic strap is included: it holds the glasses firmly on the head, so they stay on during play and running.',
+    ru: 'В комплекте регулируемая резинка: она плотно держит очки на голове, и они не слетают во время игр и бега.',
+  },
+  stoppers: {
+    sr: 'U kompletu su stoperi za drške: drže naočare iza ušiju, pa ne klize.',
+    hu: 'A csomagban szárstopperek találhatók: a fül mögött rögzítik a szemüveget, így nem csúszik le.',
+    en: 'Temple stoppers are included: they hold the glasses behind the ears so they don\'t slip.',
+    ru: 'В комплекте стопперы на заушники: они фиксируют очки за ушами, и очки не сползают.',
+  },
 };
 
 function buildFrameDescription(d, lang) {
@@ -140,7 +164,11 @@ function buildFrameDescription(d, lang) {
     if (fc && d.filter_category !== '' && d.filter_category != null) parts.push(fc[lang]);
   }
 
+  if (/gumiran/i.test(d.material || '')) parts.push(T.rubber[lang]);
+  if (d.is_antivandal) parts.push(T.antivandal[lang]);
   if (d.has_clip_on) parts.push(T.clip[lang]);
+  if (d.has_strap) parts.push(T.strap[lang]);
+  if (d.has_stoppers) parts.push(T.stoppers[lang]);
   return parts.join(' ');
 }
 
@@ -160,6 +188,9 @@ function generateFrameDescriptions() {
     filter_category: val('frame-form-filter'),
     polarized: document.getElementById('frame-form-polarized').checked,
     has_clip_on: document.getElementById('frame-form-clip').checked,
+    has_strap: document.getElementById('frame-form-strap').checked,
+    has_stoppers: document.getElementById('frame-form-stoppers').checked,
+    is_antivandal: document.getElementById('frame-form-antivandal').checked,
   };
   if (!d.brand || !d.model) { toast('Prvo upišite brend i model', true); return; }
   // Ispravi pisanje prema ranije unetim okvirima i upiši nazad u polja.

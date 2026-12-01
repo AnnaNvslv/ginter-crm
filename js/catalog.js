@@ -12,7 +12,7 @@ let catalogUploading = 0;
 
 const FRAME_GENDERS = { zenski: 'Ženski', muski: 'Muški', uniseks: 'Uniseks', deciji: 'Dečiji' };
 const FRAME_CATEGORIES = { opticki: 'Optički', suncani: 'Sunčani' };
-const FRAME_MATERIALS = ['metal', 'acetat', 'titan', 'TR90', 'plastika', 'kombinovani'];
+const FRAME_MATERIALS = ['metal', 'acetat', 'titan', 'TR90', 'plastika', 'gumirana plastika', 'kombinovani'];
 const SUN_LENS_TYPES = ['jednobojna', 'gradijent', 'ogledalo', 'fotohromatska'];
 const SUN_LENS_MATERIALS = ['staklo', 'polikarbonat', 'CR-39 (organsko)', 'nylon'];
 const UV_OPTIONS = ['UV400', '100% UV'];
@@ -112,6 +112,7 @@ function renderCatalogGrid() {
       ${frameStatusPill(f)}
       ${f.sale_price != null ? (f.discount_type === 'ucenjeno' ? '<span class="cat-pill cat-pill-ucenjeno">Ucenjeno</span>' : `<span class="cat-pill cat-pill-sale">Akcija −${framePct(f.price, f.sale_price)}%</span>`) : ''}
       ${f.has_clip_on ? '<span class="cat-pill cat-pill-muted">klip</span>' : ''}
+      ${f.is_antivandal ? '<span class="cat-pill cat-pill-muted">antivandal</span>' : ''}
     </div>
   `).join('');
 }
@@ -149,6 +150,9 @@ function fillFrameForm(f) {
   v('frame-form-filter', f.filter_category);
   document.getElementById('frame-form-polarized').checked = !!f.polarized;
   document.getElementById('frame-form-clip').checked = !!f.has_clip_on;
+  document.getElementById('frame-form-strap').checked = !!f.has_strap;
+  document.getElementById('frame-form-stoppers').checked = !!f.has_stoppers;
+  document.getElementById('frame-form-antivandal').checked = !!f.is_antivandal;
   document.getElementById('frame-form-discounted').checked = f.sale_price != null;
   document.getElementById(f.discount_type === 'ucenjeno' ? 'frame-discount-ucenjeno' : 'frame-discount-akcija').checked = true;
   v('frame-form-sale-price', f.sale_price);
@@ -356,6 +360,9 @@ async function saveFrameForm(e) {
     discount_reason: discountReason || null,
     discount_reason_hu: reasonTr('hu') || null, discount_reason_en: reasonTr('en') || null, discount_reason_ru: reasonTr('ru') || null,
     has_clip_on: document.getElementById('frame-form-clip').checked,
+    has_strap: document.getElementById('frame-form-strap').checked,
+    has_stoppers: document.getElementById('frame-form-stoppers').checked,
+    is_antivandal: document.getElementById('frame-form-antivandal').checked,
     gender: val('frame-form-gender'),
     category: val('frame-form-category'),
     material: val('frame-form-material') || null,

@@ -1,5 +1,11 @@
 # FIXES.md — Ginter CRM
 
+## 2026-12-01 — katalog: komplet (traka, stoperi), antivandal, gumirana plastika
+- Forma okvira: «U kompletu: podesiva elastična traka» (`frames.has_strap`), «U kompletu: stoperi za drške» (`frames.has_stoppers`), «Antivandal» (`frames.is_antivandal`); oznaka «antivandal» na kartici u listi
+- Materijal: dodata «gumirana plastika»
+- Automatski opis (4 jezika): rečenice za gumiranu plastiku, antivandal (preporuka deci, tinejdžerima, za sport), traku i stopere
+- Verzije: catalog.js / catalog-desc.js ?v=20261201
+
 ## 2026-11-09 — uvoz stare knjige (KNJIGA.xlsx) i povezani pacijenti
 - Uvezeno iz Excel knjige 2019–2023: 1238 novih pacijenata, 192 lista dodato postojećim; 2658 recepata, 1908 porudžbina (sve plaćene, bez dugova). Sve označeno: `notes` počinje sa `[IMPORT KNJIGA]`, `created_by = 'import_knjiga'`. Nazivi sočiva svedeni na šifarnik (`lens_catalog`), šifre okvira i br. porudžbine dopunjeni nulom do 4 cifre. Rezervna kopija pre uvoza: šema `imp` (`imp.bk_*`), dnevnik uvoza `imp.log`
 - Kartica pacijenta: oznaka «Import knjiga»; žuto upozorenje «Moguće da pacijent ima još jednu karticu» (isti telefon + isto ime) sa dugmadima Otvori / Spoji kartice / Nije isti pacijent; red «Ista porodica / isti telefon» + ručno «+ Poveži»
