@@ -35,7 +35,9 @@ function fmtIsoDate(iso) {
 }
 
 function frameStatusPill(f) {
-  if (f.is_sold) return '<span class="cat-pill cat-pill-muted">Prodat</span>';
+  if (f.is_sold) return f.is_published
+    ? '<span class="cat-pill cat-pill-muted" title="Na sajtu se prikazuje kao «nema na stanju — moguće poručiti»">Prodat · na sajtu za poručivanje</span>'
+    : '<span class="cat-pill cat-pill-muted">Prodat</span>';
   if (f.is_published) return '<span class="cat-pill cat-pill-ok">Na sajtu</span>';
   return '<span class="cat-pill cat-pill-muted">Skriven</span>';
 }

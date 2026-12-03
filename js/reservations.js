@@ -82,7 +82,7 @@ function renderReservationsSection() {
           <tr onclick="openReservationModal('${r.id}')">
             <td class="res-thumb">${r.frame_photo ? `<img src="${escapeHtml(r.frame_photo)}" alt="" loading="lazy">` : ''}</td>
             <td><div class="res-strong">${escapeHtml(`${r.frame_brand || ''} ${r.frame_model || ''}`.trim() || '—')}</div>
-                <div class="res-sub">šifra ${escapeHtml(r.frame_code || '—')} · ${fmtMoney(r.frame_price)}</div></td>
+                <div class="res-sub">šifra ${escapeHtml(r.frame_code || '—')} · ${fmtMoney(r.frame_price)}${r.kind === 'porudzbina' ? ' · <span class="cat-pill cat-pill-ucenjeno">Porudžbina — nema na stanju</span>' : ''}</div></td>
             <td><div>${escapeHtml(resClientName(r))}</div>
                 <div class="res-sub res-phone">${escapeHtml(r.phone || '')}</div></td>
             <td class="res-sub">${fmtDateTime(r.created_at)}</td>
@@ -112,6 +112,7 @@ function openReservationModal(id) {
       <div class="res-detail-info">
         <div class="res-strong" style="font-size:19px;">${escapeHtml(`${r.frame_brand || ''} ${r.frame_model || ''}`.trim())}</div>
         <div class="res-sub">šifra ${escapeHtml(r.frame_code || '—')} · ${fmtMoney(r.frame_price)}</div>
+        ${r.kind === 'porudzbina' ? '<div style="margin-top:6px;"><span class="cat-pill cat-pill-ucenjeno">Porudžbina: okvir je prodat — proverite kod dobavljača da li može da se poruči</span></div>' : ''}
         <div style="margin-top:12px;font-size:17px;">${escapeHtml(resClientName(r))}</div>
         <a class="res-phone-link" href="${telHref(r.phone)}">${escapeHtml(r.phone || '')}</a>
         <div class="res-sub" style="margin-top:4px;">Primljeno ${fmtDateTime(r.created_at)} · jezik sajta ${escapeHtml((r.lang || '').toUpperCase() || '—')}</div>

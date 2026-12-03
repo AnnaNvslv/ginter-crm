@@ -146,6 +146,293 @@ const DESC_TEXT = {
   },
 };
 
+// ── Tehnički uvod (2026-12-03): materijal i veličina, isti tekstovi kao na sajtu (optika-ginter/_izvor/opisi_okvira.py) ──
+const DESC_TECH = {
+ "G_OPT": {
+  "sr": {
+   "muski": "muški okvir za naočare",
+   "zenski": "ženski okvir za naočare",
+   "deciji": "dečiji okvir za naočare",
+   "uniseks": "uniseks okvir za naočare"
+  },
+  "hu": {
+   "muski": "férfi szemüvegkeret",
+   "zenski": "női szemüvegkeret",
+   "deciji": "gyerek szemüvegkeret",
+   "uniseks": "uniszex szemüvegkeret"
+  },
+  "en": {
+   "muski": "men's eyeglass frame",
+   "zenski": "women's eyeglass frame",
+   "deciji": "children's eyeglass frame",
+   "uniseks": "unisex eyeglass frame"
+  },
+  "ru": {
+   "muski": "мужская оправа",
+   "zenski": "женская оправа",
+   "deciji": "детская оправа",
+   "uniseks": "оправа унисекс"
+  }
+ },
+ "M_OPT": {
+  "sr": {
+   "metal": " od metala",
+   "plastika": " od plastike",
+   "titan": " od titana",
+   "kombinovani": " od kombinacije metala i plastike",
+   "tr90": " od materijala TR90",
+   "rubber": " od gumirane plastike"
+  },
+  "hu": {
+   "metal": " fémből",
+   "plastika": " műanyagból",
+   "titan": " titánból",
+   "kombinovani": " fém és műanyag kombinációjából",
+   "tr90": " TR90 anyagból",
+   "rubber": " gumírozott műanyagból"
+  },
+  "en": {
+   "metal": " in metal",
+   "plastika": " in plastic",
+   "titan": " in titanium",
+   "kombinovani": " in metal and plastic",
+   "tr90": " in TR90",
+   "rubber": " in rubberized plastic"
+  },
+  "ru": {
+   "metal": " из металла",
+   "plastika": " из пластика",
+   "titan": " из титана",
+   "kombinovani": " из металла и пластика",
+   "tr90": " из TR90",
+   "rubber": " из прорезиненного пластика"
+  }
+ },
+ "G_SUN": {
+  "sr": {
+   "muski": "muške sunčane naočare",
+   "zenski": "ženske sunčane naočare",
+   "deciji": "dečije sunčane naočare",
+   "uniseks": "uniseks sunčane naočare"
+  },
+  "hu": {
+   "muski": "férfi napszemüveg",
+   "zenski": "női napszemüveg",
+   "deciji": "gyerek napszemüveg",
+   "uniseks": "uniszex napszemüveg"
+  },
+  "en": {
+   "muski": "men's sunglasses",
+   "zenski": "women's sunglasses",
+   "deciji": "children's sunglasses",
+   "uniseks": "unisex sunglasses"
+  },
+  "ru": {
+   "muski": "мужские солнцезащитные очки",
+   "zenski": "женские солнцезащитные очки",
+   "deciji": "детские солнцезащитные очки",
+   "uniseks": "солнцезащитные очки унисекс"
+  }
+ },
+ "M_SUN": {
+  "sr": {
+   "metal": ", metalni okvir",
+   "plastika": ", plastični okvir",
+   "titan": ", okvir od titana",
+   "kombinovani": ", kombinovani okvir (metal i plastika)",
+   "tr90": ", okvir od TR90",
+   "rubber": ", okvir od gumirane plastike"
+  },
+  "hu": {
+   "metal": " fémkerettel",
+   "plastika": " műanyag kerettel",
+   "titan": " titánkerettel",
+   "kombinovani": " kombinált (fém és műanyag) kerettel",
+   "tr90": " TR90 kerettel",
+   "rubber": " gumírozott műanyag kerettel"
+  },
+  "en": {
+   "metal": " with a metal frame",
+   "plastika": " with a plastic frame",
+   "titan": " with a titanium frame",
+   "kombinovani": " with a metal-and-plastic frame",
+   "tr90": " with a TR90 frame",
+   "rubber": " with a rubberized plastic frame"
+  },
+  "ru": {
+   "metal": " в металлической оправе",
+   "plastika": " в пластиковой оправе",
+   "titan": " в титановой оправе",
+   "kombinovani": " в комбинированной оправе (металл и пластик)",
+   "tr90": " в оправе из TR90",
+   "rubber": " в прорезиненной оправе"
+  }
+ },
+ "DASH": {
+  "sr": " — ",
+  "hu": " – ",
+  "en": " — ",
+  "ru": " — "
+ },
+ "MAT": {
+  "titan": {
+   "sr": "Titan je znatno lakši od čelika pri sličnoj čvrstoći i ne korodira od znoja. Okvir ima veliku rezervu čvrstoće, dugo zadržava oblik i hipoalergen je, pa odgovara i osetljivoj koži.",
+   "hu": "A titán hasonló szilárdság mellett jóval könnyebb az acélnál, és az izzadság sem korrodálja. A keret nagy szilárdsági tartalékkal bír, sokáig megtartja a formáját, és hipoallergén, így érzékeny bőrre is alkalmas.",
+   "en": "Titanium is much lighter than steel at similar strength and does not corrode from sweat. The frame has a large strength margin, keeps its shape for a long time and is hypoallergenic, so it also suits sensitive skin.",
+   "ru": "Титан заметно легче стали при сопоставимой прочности и не корродирует от пота. У оправы большой запас прочности, она долго держит форму и гипоаллергенна — подходит и для чувствительной кожи."
+  },
+  "metal": {
+   "sr": "Metalni okvir ima tanak profil i malu težinu. Most i drške se mogu precizno podesiti prema obliku lica i nosa.",
+   "hu": "A fémkeret vékony profilú és könnyű. A híd és a szárak pontosan az arc és az orr formájához igazíthatók.",
+   "en": "The metal frame has a slim profile and low weight. The bridge and temples can be adjusted precisely to the shape of the face and nose.",
+   "ru": "Металлическая оправа с тонким профилем и небольшим весом. Переносицу и заушники можно точно подогнать по форме лица и носа."
+  },
+  "plastika": {
+   "sr": "Plastični okvir je stabilan i dobro podnosi svakodnevno nošenje. Deblji obod skriva ivicu stakla, što je prednost kod jače dioptrije.",
+   "hu": "A műanyag keret stabil, és jól bírja a mindennapi viselést. A vastagabb keretperem elrejti a lencse szélét, ami erősebb dioptriánál előny.",
+   "en": "The plastic frame is stable and stands up well to everyday wear. The thicker rim hides the lens edge, an advantage with stronger prescriptions.",
+   "ru": "Пластиковая оправа устойчива и хорошо переносит ежедневную носку. Более толстый ободок скрывает край линзы — это плюс при высоких диоптриях."
+  },
+  "kombinovani": {
+   "sr": "Plastični delovi daju okviru stabilnost i skrivaju ivicu stakla, a metalni smanjuju težinu.",
+   "hu": "A műanyag részek stabilitást adnak a keretnek és elrejtik a lencse szélét, a fém részek csökkentik a súlyt.",
+   "en": "The plastic parts give the frame stability and hide the lens edge, while the metal parts reduce the weight.",
+   "ru": "Пластиковые элементы придают оправе устойчивость и скрывают край линзы, металлические снижают вес."
+  },
+  "tr90": {
+   "sr": "TR90 je elastičan termoplastični materijal: okvir je lagan, savija se bez lomljenja i vraća u prvobitni oblik.",
+   "hu": "A TR90 rugalmas, hőre lágyuló anyag: a keret könnyű, törés nélkül hajlik, és visszanyeri eredeti formáját.",
+   "en": "TR90 is a flexible thermoplastic: the frame is light, bends without breaking and returns to its original shape.",
+   "ru": "TR90 — эластичный термопластик: оправа лёгкая, гнётся без поломки и возвращается к исходной форме."
+  }
+ },
+ "MAT_SUN": {
+  "metal": {
+   "sr": "Metalni okvir je tanak i lagan.",
+   "hu": "A fémkeret vékony és könnyű.",
+   "en": "The metal frame is slim and light.",
+   "ru": "Металлическая оправа тонкая и лёгкая."
+  },
+  "plastika": {
+   "sr": "Plastični okvir je stabilan i dobro podnosi svakodnevno nošenje.",
+   "hu": "A műanyag keret stabil, és jól bírja a mindennapi viselést.",
+   "en": "The plastic frame is stable and stands up well to everyday wear.",
+   "ru": "Пластиковая оправа устойчива и хорошо переносит ежедневную носку."
+  }
+ },
+ "SIZE": {
+  "sr": {
+   "t": "Veličina {a}-{b}-{c}: širina stakla {a} mm odgovara {f} licu.",
+   "f": {
+    "n": "užem",
+    "m": "srednjem",
+    "w": "širem"
+   },
+   "p": "Veličina {a}-{b}-{c}."
+  },
+  "hu": {
+   "t": "Méret: {a}-{b}-{c}; a {a} mm-es lencseszélesség {f} archoz illik.",
+   "f": {
+    "n": "keskenyebb",
+    "m": "közepes",
+    "w": "szélesebb"
+   },
+   "p": "Méret: {a}-{b}-{c}."
+  },
+  "en": {
+   "t": "Size {a}-{b}-{c}: a {a} mm lens width suits a {f} face.",
+   "f": {
+    "n": "narrower",
+    "m": "medium",
+    "w": "wider"
+   },
+   "p": "Size {a}-{b}-{c}."
+  },
+  "ru": {
+   "t": "Размер {a}-{b}-{c}: ширина линзы {a} мм подходит для {f} лица.",
+   "f": {
+    "n": "узкого",
+    "m": "среднего",
+    "w": "широкого"
+   },
+   "p": "Размер {a}-{b}-{c}."
+  }
+ },
+ "SMALL": {
+  "sr": "Manja širina stakla je prednost kod jače minus dioptrije: ivice stakla ostaju tanje.",
+  "hu": "A kisebb lencseszélesség erős mínusz dioptriánál előny: a lencse széle vékonyabb marad.",
+  "en": "A smaller lens width helps with strong minus prescriptions: the lens edges stay thinner.",
+  "ru": "Небольшая ширина линзы — плюс при высокой миопии: края линз остаются тоньше."
+ },
+ "BIG": {
+  "sr": "Kod jače dioptrije za ovu širinu preporučujemo stanjena stakla (indeks 1,67 ili veći).",
+  "hu": "Erősebb dioptriánál ehhez a szélességhez vékonyított lencsét javaslunk (1,67-es vagy nagyobb törésmutató).",
+  "en": "With a stronger prescription we recommend thinned lenses (index 1.67 or higher) for this width.",
+  "ru": "При высоких диоптриях для такой ширины рекомендуем утончённые линзы (индекс 1,67 и выше)."
+ },
+ "BR": {
+  "sr": {
+   "n": "Most od {b} mm je uži, za uži koren nosa.",
+   "w": "Most od {b} mm je širi, za širi koren nosa."
+  },
+  "hu": {
+   "n": "A {b} mm-es híd keskenyebb, keskenyebb orrnyereghez való.",
+   "w": "A {b} mm-es híd szélesebb, szélesebb orrnyereghez való."
+  },
+  "en": {
+   "n": "The {b} mm bridge is narrow, for a narrower nose bridge.",
+   "w": "The {b} mm bridge is wide, for a wider nose bridge."
+  },
+  "ru": {
+   "n": "Мост {b} мм узкий — для узкой переносицы.",
+   "w": "Мост {b} мм широкий — для широкой переносицы."
+  }
+ },
+ "TEMPLE": {
+  "sr": "Drške od {c} mm su duže od standardnih.",
+  "hu": "A {c} mm-es szárak a szokásosnál hosszabbak.",
+  "en": "The {c} mm temples are longer than standard.",
+  "ru": "Заушники {c} мм длиннее стандартных."
+ }
+};
+
+function descBrandName(b) {
+  const t = (b || '').trim();
+  const fixed = { 'INVU': 'INVU', 'AZ': 'AZ', 'AZ KIDS': 'AZ Kids', 'NATUWE&CO': 'Natuwe&Co', 'DSQUARED2': 'Dsquared2' };
+  if (fixed[t.toUpperCase()]) return fixed[t.toUpperCase()];
+  if (t !== t.toUpperCase()) return t; // već napisano kako treba
+  return t.split(' ').map(w => w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('-')).join(' ');
+}
+
+function descMatKey(m) {
+  m = (m || '').trim().toLowerCase();
+  if (m === 'titan' || m === 'titanium') return 'titan';
+  if (m.startsWith('gumiran')) return 'rubber';
+  if (m === 'tr90') return 'tr90';
+  if (m === 'acetat') return 'plastika';
+  return ['metal', 'plastika', 'kombinovani'].includes(m) ? m : null;
+}
+
+function buildTechIntro(d, lang) {
+  const T = DESC_TECH, sun = d.category === 'suncani', g = d.gender || 'uniseks', mk = descMatKey(d.material);
+  const name = `${descBrandName(d.brand)} ${d.model || ''}`.trim();
+  const parts = [name + T.DASH[lang] + T[sun ? 'G_SUN' : 'G_OPT'][lang][g]
+    + (mk && mk !== 'rubber' ? T[sun ? 'M_SUN' : 'M_OPT'][lang][mk] : '') + '.'];
+  if (mk && mk !== 'rubber') parts.push(sun && T.MAT_SUN[mk] ? T.MAT_SUN[mk][lang] : T.MAT[mk][lang]);
+  const m = (d.size || '').match(/^\s*(\d{2})\s*[-–]\s*(\d{2})\s*[-–]\s*(\d{3})\s*$/);
+  if (m) {
+    const [a, b, c] = [+m[1], +m[2], +m[3]], S = T.SIZE[lang];
+    const fill = s => s.replace(/\{a\}/g, a).replace(/\{b\}/g, b).replace(/\{c\}/g, c);
+    if (g === 'deciji') parts.push(fill(S.p));
+    else parts.push(fill(S.t).replace('{f}', S.f[a <= 49 ? 'n' : a >= 55 ? 'w' : 'm']));
+    if (!sun && g !== 'deciji' && a <= 50) parts.push(T.SMALL[lang]);
+    if (!sun && a >= 56) parts.push(T.BIG[lang]);
+    if (b <= 15) parts.push(fill(T.BR[lang].n)); else if (b >= 21) parts.push(fill(T.BR[lang].w));
+    if (c >= 150) parts.push(fill(T.TEMPLE[lang]));
+  }
+  return parts.join(' ');
+}
+
 function buildFrameDescription(d, lang) {
   const name = `${d.brand} ${d.model}`.trim();
   const isSun = d.category === 'suncani';
@@ -153,7 +440,7 @@ function buildFrameDescription(d, lang) {
   const T = DESC_TEXT;
   const parts = [];
 
-  parts.push((isSun ? (kids ? T.introSunKids : T.introSun) : T.introOptical)[lang](name));
+  parts.push(buildTechIntro(d, lang));
 
   if (isSun) {
     const lt = T.lensType[(d.sun_lens_type || '').trim().toLowerCase()];

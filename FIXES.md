@@ -1,5 +1,13 @@
 # FIXES.md — Ginter CRM
 
+## 2026-12-03 — lager iz programa za knjigovodstvo, porudžbine prodatih okvira, tehnički opisi
+- Nove tabele `lager` (šifra, količina, cena, naziv iz roba.dbf) i `lager_ack` (RLS staff_only). Puni ih edge funkcija `lager-sync` — skripta `ginter-lager.ps1` na računaru u salonu svaki dan u 14:00 SAMO ČITA `D:\2026\BAZE\roba.dbf` i šalje stanje; razlike stižu u Telegram
+- Katalog: panel «Razlike sa lagerom» (`js/lager.js`): «Prodat» / «Vrati na sajt» po okviru, «Ostavi kako jeste» (sakriva razliku dok se lager za šifru ne promeni), «Otvori okvir» za šifre kojih nema u programu. Ništa se ne menja automatski
+- Prodat + objavljen okvir ostaje na sajtu kao «nema na stanju — moguće poručiti» (RLS `public_read` sada pušta i prodate objavljene); oznaka u listi «Prodat · na sajtu za poručivanje». Ako ne treba na sajtu — isključiti «objavljen»
+- Rezervacije: `frame_reservations.kind` = rezervacija / porudzbina; porudžbine imaju oznaku «Porudžbina — nema na stanju»
+- Automatski opis: novi tehnički uvod (materijal, veličina, preporuke kod jače dioptrije) — isti tekstovi kao opisi upisani 2026-12-03
+- Verzije: catalog.js / catalog-desc.js / lager.js / reservations.js / catalog.css ?v=20261203
+
 ## 2026-12-01 — katalog: komplet (traka, stoperi), antivandal, gumirana plastika
 - Forma okvira: «U kompletu: podesiva elastična traka» (`frames.has_strap`), «U kompletu: stoperi za drške» (`frames.has_stoppers`), «Antivandal» (`frames.is_antivandal`); oznaka «antivandal» na kartici u listi
 - Materijal: dodata «gumirana plastika»
