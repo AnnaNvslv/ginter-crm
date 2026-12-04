@@ -1,5 +1,11 @@
 # FIXES.md — Ginter CRM
 
+## 2026-12-04 — Katalog → «Aktivnost sinhronizacije», upozorenje ako lager nije stigao
+- Tabela `lager_sync_log` (RLS staff_only): edge funkcija `lager-sync` (v2) upisuje svaki pokušaj — ok (artikala, na stanju, razlike) ili greška (token, JSON, premalo artikala, baza)
+- Katalog ima podkartice «Okviri» / «Aktivnost sinhronizacije» (`js/lager-log.js`): stanje + poslednjih 90 zapisa
+- Upozorenje: crvena traka ispod gornjeg menija + «!» na kartici Katalog, ako posle 14:45 poslednjeg radnog dana (pon–pet) nema uspešne sinhronizacije ili je poslednji pokušaj završen greškom. Proverava se pri otvaranju CRM-a i na svakih 30 min
+- Skripta u salonu: zadatak Windows «Ginter lager sajt», svaki dan 14:00, `C:\GinterSync\ginter-lager.ps1`
+
 ## 2026-12-03 — lager iz programa za knjigovodstvo, porudžbine prodatih okvira, tehnički opisi
 - Nove tabele `lager` (šifra, količina, cena, naziv iz roba.dbf) i `lager_ack` (RLS staff_only). Puni ih edge funkcija `lager-sync` — skripta `ginter-lager.ps1` na računaru u salonu svaki dan u 14:00 SAMO ČITA `D:\2026\BAZE\roba.dbf` i šalje stanje; razlike stižu u Telegram
 - Katalog: panel «Razlike sa lagerom» (`js/lager.js`): «Prodat» / «Vrati na sajt» po okviru, «Ostavi kako jeste» (sakriva razliku dok se lager za šifru ne promeni), «Otvori okvir» za šifre kojih nema u programu. Ništa se ne menja automatski

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/crm.css?v=20261109">
-<link rel="stylesheet" href="css/catalog.css?v=20261203">
+<link rel="stylesheet" href="css/catalog.css?v=20261204">
 <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
         <div class="nav-tab" data-section="exams" onclick="switchSection('exams')">Pregledi</div>
         <div class="nav-tab" data-section="debts" onclick="switchSection('debts')">Dugovanja<span class="count-badge" id="debts-count" style="display:none;"></span></div>
         <div class="nav-tab" data-section="rezervacije" onclick="switchSection('rezervacije')">Rezervacije<span class="count-badge" id="res-count" style="display:none;"></span></div>
-        <div class="nav-tab" data-section="katalog" onclick="switchSection('katalog')">Katalog</div>
+        <div class="nav-tab" data-section="katalog" onclick="switchSection('katalog')">Katalog<span class="count-badge lager-nav-badge" id="katalog-alert-badge" style="display:none;" title="Sinhronizacija lagera nije prošla">!</span></div>
         <div class="nav-tab" data-section="analitika" onclick="switchSection('analitika')">Analitika</div>
       </div>
     </div>
@@ -32,6 +32,7 @@
       <button class="btn-secondary" onclick="logout()">Odjava</button>
     </div>
   </div>
+  <div class="lager-alert" id="lager-alert" style="display:none"></div>
 
   <div class="section-body active" id="section-clients">
     <div class="sidebar">
@@ -93,6 +94,11 @@
 
   <div class="section-body" id="section-katalog">
     <div class="full-view">
+      <div class="cat-subtabs">
+        <button class="cat-subtab active" id="cat-sub-btn-okviri" onclick="showCatalogSub('okviri')">Okviri</button>
+        <button class="cat-subtab" id="cat-sub-btn-aktivnost" onclick="showCatalogSub('aktivnost')">Aktivnost sinhronizacije</button>
+      </div>
+      <div id="cat-sub-okviri">
       <div class="filters-row">
         <input type="text" id="catalog-search" placeholder="Brend, model, šifra..." oninput="renderCatalogGrid()">
         <select id="catalog-filter-brand" onchange="renderCatalogGrid()"><option value="">Svi brendovi</option></select>
@@ -114,6 +120,8 @@
       <div id="lager-panel"></div>
       <div class="cat-count" id="catalog-count"></div>
       <div class="cat-grid" id="catalog-grid"></div>
+      </div>
+      <div id="cat-sub-aktivnost" style="display:none"></div>
     </div>
   </div>
 
@@ -551,6 +559,7 @@
 <script src="js/catalog.js?v=20261203"></script>
 <script src="js/catalog-desc.js?v=20261203"></script>
 <script src="js/lager.js?v=20261203"></script>
+<script src="js/lager-log.js?v=20261204"></script>
 <script src="js/reservations.js?v=20261203"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="js/analytics.js?v=20261105"></script>
@@ -566,6 +575,7 @@
   initDebtBadge();
   initCatalogFormLists();
   initReservationsBadge();
+  initLagerHealth();
 </script>
 </body>
 </html>
