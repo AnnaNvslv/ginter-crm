@@ -48,8 +48,9 @@ function canonicalValue(value, existing) {
 
 // ── Automatski opis ──
 
-// Kratak, činjeničan opis: ne ponavlja parametre (oni se na sajtu prikazuju posebno).
-// Bez reči „recept".
+// Kratak, činjeničan, uopšten opis: ne ponavlja parametre (oni se na sajtu prikazuju posebno).
+// Bez reči „recept". Bez saveta o licu, veličini, dioptriji i staklima (npr. indeks 1,67) — to se rešava u salonu.
+// O težini ne pišemo (subjektivno); izuzetak je titan: lagan i čvrst.
 const DESC_TEXT = {
   introOptical: {
     sr: n => `${n} je medicinski okvir pogodan za višekratnu ugradnju dioptrijskih sočiva.`,
@@ -276,43 +277,38 @@ const DESC_TECH = {
  },
  "MAT": {
   "titan": {
-   "sr": "Titan je znatno lakši od čelika pri sličnoj čvrstoći i ne korodira od znoja. Okvir ima veliku rezervu čvrstoće, dugo zadržava oblik i hipoalergen je, pa odgovara i osetljivoj koži.",
-   "hu": "A titán hasonló szilárdság mellett jóval könnyebb az acélnál, és az izzadság sem korrodálja. A keret nagy szilárdsági tartalékkal bír, sokáig megtartja a formáját, és hipoallergén, így érzékeny bőrre is alkalmas.",
-   "en": "Titanium is much lighter than steel at similar strength and does not corrode from sweat. The frame has a large strength margin, keeps its shape for a long time and is hypoallergenic, so it also suits sensitive skin.",
-   "ru": "Титан заметно легче стали при сопоставимой прочности и не корродирует от пота. У оправы большой запас прочности, она долго держит форму и гипоаллергенна — подходит и для чувствительной кожи."
+   "sr": "Titan je lagan i čvrst materijal, ne korodira i hipoalergen je.",
+   "hu": "A titán könnyű és erős anyag, nem korrodál, és hipoallergén.",
+   "en": "Titanium is light and strong, does not corrode and is hypoallergenic.",
+   "ru": "Титан — лёгкий и прочный материал, не корродирует и гипоаллергенен."
   },
   "metal": {
-   "sr": "Metalni okvir ima tanak profil i malu težinu. Most i drške se mogu precizno podesiti prema obliku lica i nosa.",
-   "hu": "A fémkeret vékony profilú és könnyű. A híd és a szárak pontosan az arc és az orr formájához igazíthatók.",
-   "en": "The metal frame has a slim profile and low weight. The bridge and temples can be adjusted precisely to the shape of the face and nose.",
-   "ru": "Металлическая оправа с тонким профилем и небольшим весом. Переносицу и заушники можно точно подогнать по форме лица и носа."
+   "sr": "Most i drške se mogu podesiti prema obliku lica i nosa.",
+   "hu": "A híd és a szárak az arc és az orr formájához igazíthatók.",
+   "en": "The bridge and temples can be adjusted to the shape of the face and nose.",
+   "ru": "Переносицу и заушники можно подогнать по форме лица и носа."
   },
   "plastika": {
-   "sr": "Plastični okvir je stabilan i dobro podnosi svakodnevno nošenje. Deblji obod skriva ivicu stakla, što je prednost kod jače dioptrije.",
-   "hu": "A műanyag keret stabil, és jól bírja a mindennapi viselést. A vastagabb keretperem elrejti a lencse szélét, ami erősebb dioptriánál előny.",
-   "en": "The plastic frame is stable and stands up well to everyday wear. The thicker rim hides the lens edge, an advantage with stronger prescriptions.",
-   "ru": "Пластиковая оправа устойчива и хорошо переносит ежедневную носку. Более толстый ободок скрывает край линзы — это плюс при высоких диоптриях."
+   "sr": "Plastični okvir je stabilan i dobro podnosi svakodnevno nošenje.",
+   "hu": "A műanyag keret stabil, és jól bírja a mindennapi viselést.",
+   "en": "The plastic frame is stable and stands up well to everyday wear.",
+   "ru": "Пластиковая оправа устойчива и хорошо переносит ежедневную носку."
   },
   "kombinovani": {
-   "sr": "Plastični delovi daju okviru stabilnost i skrivaju ivicu stakla, a metalni smanjuju težinu.",
-   "hu": "A műanyag részek stabilitást adnak a keretnek és elrejtik a lencse szélét, a fém részek csökkentik a súlyt.",
-   "en": "The plastic parts give the frame stability and hide the lens edge, while the metal parts reduce the weight.",
-   "ru": "Пластиковые элементы придают оправе устойчивость и скрывают край линзы, металлические снижают вес."
+   "sr": "Kombinovani okvir je stabilan i dobro podnosi svakodnevno nošenje.",
+   "hu": "A kombinált keret stabil, és jól bírja a mindennapi viselést.",
+   "en": "The metal-and-plastic frame is stable and stands up well to everyday wear.",
+   "ru": "Комбинированная оправа устойчива и хорошо переносит ежедневную носку."
   },
   "tr90": {
-   "sr": "TR90 je elastičan termoplastični materijal: okvir je lagan, savija se bez lomljenja i vraća u prvobitni oblik.",
-   "hu": "A TR90 rugalmas, hőre lágyuló anyag: a keret könnyű, törés nélkül hajlik, és visszanyeri eredeti formáját.",
-   "en": "TR90 is a flexible thermoplastic: the frame is light, bends without breaking and returns to its original shape.",
-   "ru": "TR90 — эластичный термопластик: оправа лёгкая, гнётся без поломки и возвращается к исходной форме."
+   "sr": "TR90 je elastičan materijal: okvir se savija bez lomljenja i vraća u prvobitni oblik.",
+   "hu": "A TR90 rugalmas anyag: a keret törés nélkül hajlik, és visszanyeri eredeti formáját.",
+   "en": "TR90 is a flexible material: the frame bends without breaking and returns to its original shape.",
+   "ru": "TR90 — эластичный материал: оправа гнётся без поломки и возвращается к исходной форме."
   }
  },
  "MAT_SUN": {
-  "metal": {
-   "sr": "Metalni okvir je tanak i lagan.",
-   "hu": "A fémkeret vékony és könnyű.",
-   "en": "The metal frame is slim and light.",
-   "ru": "Металлическая оправа тонкая и лёгкая."
-  },
+  "metal": null,
   "plastika": {
    "sr": "Plastični okvir je stabilan i dobro podnosi svakodnevno nošenje.",
    "hu": "A műanyag keret stabil, és jól bírja a mindennapi viselést.",
@@ -418,18 +414,11 @@ function buildTechIntro(d, lang) {
   const name = `${descBrandName(d.brand)} ${d.model || ''}`.trim();
   const parts = [name + T.DASH[lang] + T[sun ? 'G_SUN' : 'G_OPT'][lang][g]
     + (mk && mk !== 'rubber' ? T[sun ? 'M_SUN' : 'M_OPT'][lang][mk] : '') + '.'];
-  if (mk && mk !== 'rubber') parts.push(sun && T.MAT_SUN[mk] ? T.MAT_SUN[mk][lang] : T.MAT[mk][lang]);
-  const m = (d.size || '').match(/^\s*(\d{2})\s*[-–]\s*(\d{2})\s*[-–]\s*(\d{3})\s*$/);
-  if (m) {
-    const [a, b, c] = [+m[1], +m[2], +m[3]], S = T.SIZE[lang];
-    const fill = s => s.replace(/\{a\}/g, a).replace(/\{b\}/g, b).replace(/\{c\}/g, c);
-    if (g === 'deciji') parts.push(fill(S.p));
-    else parts.push(fill(S.t).replace('{f}', S.f[a <= 49 ? 'n' : a >= 55 ? 'w' : 'm']));
-    if (!sun && g !== 'deciji' && a <= 50) parts.push(T.SMALL[lang]);
-    if (!sun && a >= 56) parts.push(T.BIG[lang]);
-    if (b <= 15) parts.push(fill(T.BR[lang].n)); else if (b >= 21) parts.push(fill(T.BR[lang].w));
-    if (c >= 150) parts.push(fill(T.TEMPLE[lang]));
+  if (mk && mk !== 'rubber') {
+    const txt = sun && mk in T.MAT_SUN ? (T.MAT_SUN[mk] && T.MAT_SUN[mk][lang]) : T.MAT[mk][lang];
+    if (txt) parts.push(txt);
   }
+  // Veličina, lice, most, drške i preporuke stakala se NE pišu (2026-12-04): to se rešava u salonu.
   return parts.join(' ');
 }
 
