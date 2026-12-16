@@ -1,5 +1,10 @@
 # FIXES.md — Ginter CRM
 
+## 2026-12-16 — brisanje rezervacija sa sajta
+- Rezervacije: «✕» u redu liste i «Obriši rezervaciju» u kartici (uz potvrdu). Meko brisanje — `frame_reservations.deleted_at`, red ostaje u bazi; okvir i porudžbina se ne menjaju
+- Analitika «Prodaja sa sajta» ne broji obrisane rezervacije
+- Verzije: reservations.js / analytics-site.js / catalog.css ?v=20261216
+
 ## 2026-12-04 — Katalog → «Aktivnost sinhronizacije», upozorenje ako lager nije stigao
 - Tabela `lager_sync_log` (RLS staff_only): edge funkcija `lager-sync` (v2) upisuje svaki pokušaj — ok (artikala, na stanju, razlike) ili greška (token, JSON, premalo artikala, baza)
 - Katalog ima podkartice «Okviri» / «Aktivnost sinhronizacije» (`js/lager-log.js`): stanje + poslednjih 90 zapisa

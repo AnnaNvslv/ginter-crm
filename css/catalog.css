@@ -10,6 +10,9 @@
 .res-filter.active span { color: #fff; }
 .res-table td { vertical-align: middle; }
 .res-thumb { width: 72px; }
+.res-del { width: 52px; text-align: right; }
+.res-del-btn { width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--danger); font-size: 16px; cursor: pointer; opacity: .65; }
+.res-del-btn:hover, .res-del-btn:focus-visible { opacity: 1; background: rgba(192,57,43,.08); }
 .res-thumb img { width: 64px; height: 42px; object-fit: contain; border-radius: 8px; background: var(--section-bg); display: block; }
 .res-strong { font-weight: 600; }
 .res-sub { font-size: 14px; color: var(--text-light); }

@@ -76,7 +76,7 @@ function renderReservationsSection() {
   }
   wrap.innerHTML = `
     <table class="data-table res-table">
-      <thead><tr><th class="res-thumb"></th><th>Okvir</th><th>Klijent</th><th>Primljeno</th><th>Status</th></tr></thead>
+      <thead><tr><th class="res-thumb"></th><th>Okvir</th><th>Klijent</th><th>Primljeno</th><th>Status</th><th class="res-del"></th></tr></thead>
       <tbody>
         ${rows.map(r => `
           <tr onclick="openReservationModal('${r.id}')">
@@ -87,6 +87,7 @@ function renderReservationsSection() {
                 <div class="res-sub res-phone">${escapeHtml(r.phone || '')}</div></td>
             <td class="res-sub">${fmtDateTime(r.created_at)}</td>
             <td>${resStatusPill(r.status)}${r.order_id ? ' <span class="res-sub">· porudžbina</span>' : ''}</td>
+            <td class="res-del"><button type="button" class="res-del-btn" title="Obriši rezervaciju" aria-label="Obriši rezervaciju" onclick="event.stopPropagation(); deleteReservation('${r.id}')">✕</button></td>
           </tr>`).join('')}
       </tbody>
     </table>`;
@@ -125,7 +126,10 @@ function openReservationModal(id) {
       <textarea id="res-comment" rows="2" style="flex:1;font-family:inherit;font-size:17px;padding:12px;border:1px solid var(--border);border-radius:14px;">${escapeHtml(r.staff_comment || '')}</textarea>
       <button type="button" class="btn-secondary" onclick="saveReservationComment()">Sačuvaj</button>
     </div>
-    <div style="margin-top:16px;">${orderBlock}</div>
+    <div style="margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div>${orderBlock}</div>
+      <button type="button" class="btn-secondary" style="color:#C0392B;border-color:#C0392B;" onclick="deleteReservation('${r.id}')">Obriši rezervaciju</button>
+    </div>
   `;
   openModal('res-modal');
 }
@@ -168,6 +172,26 @@ async function saveReservationComment() {
   if (error) { toast('Greška pri čuvanju komentara', true); return; }
   r.staff_comment = staff_comment;
   toast('Komentar sačuvan');
+}
+
+// Meko brisanje (deleted_at), kao i porudžbine i okviri: red ostaje u bazi i može da se vrati.
+// Okvir i povezana porudžbina se ne menjaju.
+async function deleteReservation(id) {
+  const r = reservationRows.find(x => x.id === id);
+  if (!r) return;
+  const what = `${r.frame_brand || ''} ${r.frame_model || ''}`.trim() || 'okvir';
+  let msg = `Obrisati rezervaciju?\n\n${what} — ${resClientName(r) || r.phone || 'bez imena'}, ${fmtDateTime(r.created_at)}`;
+  if (r.order_id) msg += '\n\nPorudžbina napravljena iz ove rezervacije ostaje.';
+  else if (r.status === 'kupljena') msg += '\n\nOkvir ostaje u katalogu kakav jeste (ako je označen kao prodat — i dalje je prodat).';
+  if (!confirm(msg)) return;
+  const { data, error } = await sb.from('frame_reservations')
+    .update({ deleted_at: new Date().toISOString() }).eq('id', id).select('id');
+  if (error || !data?.length) { toast('Greška pri brisanju rezervacije', true); return; }
+  reservationRows = reservationRows.filter(x => x.id !== id);
+  if (activeReservationId === id) { activeReservationId = null; closeModal('res-modal'); }
+  updateReservationsBadge();
+  renderReservationsSection();
+  toast('Rezervacija obrisana');
 }
 
 // Pacijent se traži po telefonu (poslednjih 8 cifara — pokriva +381 / 0 / razmake).

@@ -19,7 +19,7 @@
     host.innerHTML = '<div class="analytics-section-title" style="margin-top:36px;">Prodaja sa sajta</div><div class="analytics-trend-note">Učitavanje...</div>';
 
     const [resR, ordR] = await Promise.all([
-      sb.from('frame_reservations').select('id, status, created_at, order_id').order('created_at'),
+      sb.from('frame_reservations').select('id, status, created_at, order_id').is('deleted_at', null).order('created_at'),
       sb.from('orders').select('id, order_date, total_amount').eq('source', 'sajt').is('deleted_at', null),
     ]);
     if (resR.error || ordR.error) {
