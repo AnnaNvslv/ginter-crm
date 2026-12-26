@@ -125,3 +125,16 @@
 .lager-alert { flex: none; background: #FDECEA; color: #A93226; border-bottom: 1px solid #F5B7B1; padding: 10px 18px; font-size: 15px; }
 .lager-alert a { color: #A93226; font-weight: 600; margin-left: 6px; }
 .lager-nav-badge { background: #C0392B !important; }
+
+/* ═══ Upiti (cena stakala po receptu) ═══ */
+#inq-modal a.btn-primary { border-radius: 14px; font-weight: 600; display: inline-block; }
+#inq-modal .btn-primary, #inq-modal .btn-secondary { padding: 12px 20px; font-size: 16px; }
+@media (max-width: 760px) {
+  #inq-modal .inq-rx { min-width: 0; width: 100%; }
+  #inq-modal .inq-rx th, #inq-modal .inq-rx td { padding: 10px 5px; font-size: 14px; white-space: nowrap; }
+}
+/* osam kartica u meniju — da «Odjava» ostane na ekranu */
+@media (min-width: 900px) and (max-width: 1500px) {
+  .topnav .nav-tab { padding-left: 10px; padding-right: 10px; }
+  .topnav-user-label { display: none; }
+}

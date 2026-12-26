@@ -1,5 +1,10 @@
 # FIXES.md — Ginter CRM
 
+## 2026-12-26 — «Upiti»: cena stakala po receptu (zaštita podataka)
+- Nova kartica «Upiti» (`js/inquiries.js`, tabela `lens_inquiries`): kontakt, recept, beleška, «Označi kao odgovoreno», dugme za odgovor (Viber/WhatsApp/Telegram/e-mail/poziv), trajno brisanje
+- Telegram više ne dobija lične podatke: `lens-inquiry` i `reserve-frame` šalju samo obaveštenje i link `crm.html#upiti` / `#rezervacije`
+- pg_cron «privacy-cleanup» svake noći briše upite i rezervacije starije od 12 meseci
+
 ## 2026-12-16 — brisanje rezervacija sa sajta
 - Rezervacije: «✕» u redu liste i «Obriši rezervaciju» u kartici (uz potvrdu). Meko brisanje — `frame_reservations.deleted_at`, red ostaje u bazi; okvir i porudžbina se ne menjaju
 - Analitika «Prodaja sa sajta» ne broji obrisane rezervacije
